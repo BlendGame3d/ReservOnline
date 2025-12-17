@@ -4,8 +4,16 @@
  */
 
 // Configuration de la base de données
-define('DB_TYPE', 'sqlite');
+// DB_TYPE: 'sqlite' or 'mysql'
+define('DB_TYPE', 'mysql');
+
 define('DB_PATH', __DIR__ . '/../database/reserv_online.db');
+
+// MySQL / MariaDB settings (used when DB_TYPE == 'mysql')
+define('DB_HOST', '127.0.0.1');
+define('DB_NAME', 'reserv_online');
+define('DB_USER', 'root');
+define('DB_PASS', '');
 
 // Configuration de l'application
 define('APP_NAME', 'Reserv Online');

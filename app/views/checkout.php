@@ -4,17 +4,7 @@
  */
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paiement - Reserv Online</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body class="bg-gray-50">
-    <?php include 'app/views/components/navbar.php';?>
+<?php include 'app/views/components/navbar.php';?>
 
     <div class="max-w-4xl mx-auto px-4 py-8">
         <h1 class="text-3xl font-bold text-gray-900 mb-8">
@@ -133,8 +123,6 @@
         </form>
     </div>
 
-    <?php include 'components/footer.php'; ?>
-
     <script>
         // Format card number
         document.getElementById('card_number').addEventListener('input', function(e) {
@@ -157,5 +145,7 @@
             e.target.value = e.target.value.replace(/\D/g, '');
         });
     </script>
+
+    <?php include 'app/views/components/footer.php'; ?>
 </body>
 </html>

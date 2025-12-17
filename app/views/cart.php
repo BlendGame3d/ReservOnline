@@ -4,17 +4,7 @@
  */
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Panier - Reserv Online</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body class="bg-gray-50">
-    <?php include 'app/views/components/navbar.php';?>
+<?php include 'app/views/components/navbar.php';?>
 
     <div class="max-w-7xl mx-auto px-4 py-8">
         <div class="mb-8">
@@ -123,6 +113,6 @@
         <?php endif; ?>
     </div>
 
-    <?php include 'components/footer.php'; ?>
+    <?php include 'app/views/components/footer.php'; ?>
 </body>
 </html>

@@ -88,21 +88,27 @@ include 'app/views/components/navbar.php';
         <h2 class="text-3xl font-bold mb-8">Nos meilleures offres</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="card">
-                <img src="assets/images/logo_Reserv_Online.jpg" alt="Logo" class="w-full h-40 object-cover">
+                <div class="flex items-center justify-center bg-gray-50 p-4">
+                    <img src="assets/images/logo_Reserv_Online.svg" alt="Logo" class="w-full h-36 object-contain mx-auto">
+                </div>
                 <div class="card__body">
                     <h3 class="text-xl font-bold mb-2">Découvrez nos destinations</h3>
                     <p>Les meilleures villes du monde vous attendent</p>
                 </div>
             </div>
             <div class="card">
-                <img src="assets/images/logo_Reserv_Online.jpg" alt="Logo" class="w-full h-40 object-cover">
+                <div class="flex items-center justify-center bg-gray-50 p-4">
+                    <img src="assets/images/logo_Reserv_Online.svg" alt="Logo" class="w-full h-36 object-contain mx-auto">
+                </div>
                 <div class="card__body">
                     <h3 class="text-xl font-bold mb-2">Réservez en ligne</h3>
                     <p>Réservez vos vols, hôtels et activités facilement</p>
                 </div>
             </div>
             <div class="card">
-                <img src="assets/images/logo_Reserv_Online.jpg" alt="Logo" class="w-full h-40 object-cover">
+                <div class="flex items-center justify-center bg-gray-50 p-4">
+                    <img src="assets/images/logo_Reserv_Online.svg" alt="Logo" class="w-full h-36 object-contain mx-auto">
+                </div>
                 <div class="card__body">
                     <h3 class="text-xl font-bold mb-2">Meilleurs prix</h3>
                     <p>Profitez de nos tarifs avantageux et offres spéciales</p>
@@ -113,3 +119,5 @@ include 'app/views/components/navbar.php';
 </div>
 
 <?php include 'app/views/components/footer.php'; ?>
+</body>
+</html>

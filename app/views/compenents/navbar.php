@@ -8,7 +8,7 @@ $user = $auth->getCurrentUser();
     <div class="container mx-auto px-4 py-4 flex justify-between items-center">
         <div class="flex items-center">
             <a href="?action=home" class="text-xl font-bold">
-                <img src="assets/images/logo_Reserv_Online.jpg" alt="Réserv Online" class="h-10 inline mr-2">
+                <img src="assets/images/logo_Reserv_Online.svg" alt="Réserv Online" class="h-10 inline mr-2">
                 Réserv Online
             </a>
         </div>

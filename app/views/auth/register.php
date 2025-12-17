@@ -4,21 +4,7 @@
  */
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - Reserv Online</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-    </style>
-</head>
-<body class="bg-gray-100">
-    <?php include 'app/views/components/navbar.php';?>
+<?php include 'app/views/components/navbar.php';?>
 
     <div class="min-h-screen flex items-center justify-center py-12 px-4">
         <div class="w-full max-w-md">
@@ -78,6 +64,6 @@
         </div>
     </div>
 
-    <?php include 'components/footer.php'; ?>
+    <?php include 'app/views/components/footer.php'; ?>
 </body>
 </html>

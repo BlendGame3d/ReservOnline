@@ -1,10 +1,8 @@
 <?php
 
-namespace App\Controllers;
-
-use App\Core\Auth;
-use App\Core\Helper;
-use App\Core\Database;
+require_once __DIR__ . '/../core/Auth.php';
+require_once __DIR__ . '/../core/Helper.php';
+require_once __DIR__ . '/../core/Database.php';
 
 class AuthController {
     private $auth;
@@ -33,6 +31,7 @@ class AuthController {
             }
         }
 
+        $flash = Helper::getFlash();
         include 'app/views/auth/register.php';
     }
 
@@ -51,6 +50,7 @@ class AuthController {
             }
         }
 
+        $flash = Helper::getFlash();
         include 'app/views/auth/login.php';
     }
 
