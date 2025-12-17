@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserv Online - Réservation de Voyages</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <img src="logo_Reserv_Online.jpg" alt="Reserv Online" class="h-10 w-auto">
+                <span class="text-xl font-bold text-gray-800">Reserv Online</span>
+            </div>
+            
+            <div class="flex gap-4 items-center">
+                <?php if ($isLoggedIn): ?>
+                    <span class="text-sm text-gray-600">Bienvenue, <?php echo htmlspecialchars($user['first_name'] ?? 'Utilisateur'); ?></span>
+                    <a href="index.php?action=logout" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Déconnexion</a>
+                <?php else: ?>
+                    <a href="index.php?action=login" class="text-gray-600 hover:text-gray-900">Connexion</a>
+                    <a href="index.php?action=register" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Inscription</a>
+                <?php endif; ?>
+                
+                <?php if ($isLoggedIn): ?>
+                    <a href="index.php?action=cart" class="relative text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"><?php echo $cartCount ?? 0; ?></span>
+                    </a>
+                    <a href="index.php?action=profile" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-user text-xl"></i>
+                    </a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Explorez le Monde</h1>
+            <p class="text-xl text-gray-100 mb-8">Réservez vos vols, hôtels et activités en quelques clics</p>
+        </div>
+    </section>
+
+    <!-- Search Tabs -->
+    <section class="max-w-7xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <div class="flex gap-4 mb-6 border-b">
+                <button class="search-tab active px-6 py-3 text-blue-600 border-b-2 border-blue-600" data-tab="flights">
+                    <i class="fas fa-plane mr-2"></i>Vols
+                </button>
+                <button class="search-tab px-6 py-3 text-gray-600 hover:text-gray-900" data-tab="hotels">
+                    <i class="fas fa-hotel mr-2"></i>Hôtels
+                </button>
+                <button class="search-tab px-6 py-3 text-gray-600 hover:text-gray-900" data-tab="activities">
+                    <i class="fas fa-hiking mr-2"></i>Activités
+                </button>
+            </div>
+
+            <!-- Flights Search -->
+            <form id="flightSearch" class="search-form grid grid-cols-1 md:grid-cols-5 gap-4">
+                <input type="text" name="departure" placeholder="Ville départ" class="border rounded px-4 py-2" required>
+                <input type="text" name="arrival" placeholder="Ville arrivée" class="border rounded px-4 py-2" required>
+                <input type="date" name="departure_date" class="border rounded px-4 py-2" required>
+                <input type="date" name="return_date" placeholder="Retour (optionnel)" class="border rounded px-4 py-2">
+                <button type="submit" class="bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700">Rechercher</button>
+            </form>
+
+            <!-- Hotels Search -->
+            <form id="hotelSearch" class="search-form hidden grid grid-cols-1 md:grid-cols-5 gap-4">
+                <input type="text" name="city" placeholder="Destination" class="border rounded px-4 py-2" required>
+                <input type="date" name="check_in" class="border rounded px-4 py-2" required>
+                <input type="date" name="check_out" class="border rounded px-4 py-2" required>
+                <select name="rooms" class="border rounded px-4 py-2">
+                    <option value="1">1 chambre</option>
+                    <option value="2">2 chambres</option>
+                    <option value="3">3 chambres</option>
+                </select>
+                <button type="submit" class="bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700">Rechercher</button>
+            </form>
+
+            <!-- Activities Search -->
+            <form id="activitySearch" class="search-form hidden grid grid-cols-1 md:grid-cols-4 gap-4">
+                <input type="text" name="city" placeholder="Destination" class="border rounded px-4 py-2" required>
+                <input type="date" name="activity_date" class="border rounded px-4 py-2" required>
+                <select name="category" class="border rounded px-4 py-2">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Visite">Visites guidées</option>
+                    <option value="Excursion">Excursions</option>
+                    <option value="Sport">Sports</option>
+                    <option value="Gastronomie">Gastronomie</option>
+                </select>
+                <button type="submit" class="bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700">Rechercher</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Flash Messages -->
+    <?php if ($flash): ?>
+    <div class="max-w-7xl mx-auto px-4 mt-4">
+        <div class="bg-<?php echo $flash['type'] === 'success' ? 'green' : 'red'; ?>-100 border border-<?php echo $flash['type'] === 'success' ? 'green' : 'red'; ?>-400 text-<?php echo $flash['type'] === 'success' ? 'green' : 'red'; ?>-700 px-4 py-3 rounded">
+            <?php echo htmlspecialchars($flash['message']); ?>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <!-- Results Section -->
+    <section class="max-w-7xl mx-auto px-4 py-12">
+        <?php if (!empty($searchResults)): ?>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php foreach ($searchResults as $item): ?>
+            <div class="bg-white rounded-lg shadow card-hover overflow-hidden">
+                <?php if (!empty($item['image_url'])): ?>
+                <img src="<?php echo htmlspecialchars($item['image_url']); ?>" alt="" class="w-full h-48 object-cover">
+                <?php else: ?>
+                <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                    <i class="fas fa-image text-gray-400 text-4xl"></i>
+                </div>
+                <?php endif; ?>
+                
+                <div class="p-4">
+                    <?php if ($searchType === 'flights'): ?>
+                        <h3 class="text-lg font-semibold mb-2"><?php echo htmlspecialchars($item['flight_number']); ?> - <?php echo htmlspecialchars($item['airline']); ?></h3>
+                        <p class="text-gray-600 text-sm mb-2">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <?php echo htmlspecialchars($item['departure_city']); ?> → <?php echo htmlspecialchars($item['arrival_city']); ?>
+                        </p>
+                        <p class="text-gray-600 text-sm mb-2">
+                            <i class="fas fa-clock"></i>
+                            <?php echo htmlspecialchars($item['departure_time']); ?> - <?php echo htmlspecialchars($item['arrival_time']); ?>
+                        </p>
+                        <p class="text-gray-600 text-sm mb-2">Durée: <?php echo htmlspecialchars($item['duration']); ?></p>
+                        <p class="text-sm text-gray-500 mb-3">Places disponibles: <?php echo htmlspecialchars($item['seats_available']); ?>/<?php echo htmlspecialchars($item['total_seats']); ?></p>
+                    <?php elseif ($searchType === 'hotels'): ?>
+                        <h3 class="text-lg font-semibold mb-2"><?php echo htmlspecialchars($item['name']); ?></h3>
+                        <p class="text-yellow-500 mb-2"><?php echo str_repeat('★', $item['stars_rating'] ?? 0) . str_repeat('☆', 5 - ($item['stars_rating'] ?? 0)); ?></p>
+                        <p class="text-gray-600 text-sm mb-2"><?php echo htmlspecialchars($item['city']); ?>, <?php echo htmlspecialchars($item['country']); ?></p>
+                        <p class="text-gray-600 text-sm mb-3"><?php echo htmlspecialchars($item['address']); ?></p>
+                    <?php else: ?>
+                        <h3 class="text-lg font-semibold mb-2"><?php echo htmlspecialchars($item['name']); ?></h3>
+                        <p class="text-gray-600 text-sm mb-2">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <?php echo htmlspecialchars($item['city']); ?>, <?php echo htmlspecialchars($item['country']); ?>
+                        </p>
+                        <p class="text-gray-600 text-sm mb-2">
+                            <i class="fas fa-tag"></i>
+                            <?php echo htmlspecialchars($item['category']); ?>
+                        </p>
+                        <p class="text-gray-600 text-sm mb-3">Durée: <?php echo htmlspecialchars($item['duration']); ?></p>
+                    <?php endif; ?>
+                    
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-blue-600"><?php echo number_format($item['price'], 2, ',', ' '); ?> €</span>
+                        <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" 
+                                data-id="<?php echo htmlspecialchars($item['id']); ?>"
+                                data-type="<?php echo htmlspecialchars($searchType); ?>"
+                                data-price="<?php echo htmlspecialchars($item['price']); ?>">
+                            <i class="fas fa-shopping-cart mr-2"></i>Ajouter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <?php else: ?>
+        <div class="text-center py-12">
+            <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+            <p class="text-xl text-gray-600">Aucun résultat trouvé. Essayez une autre recherche.</p>
+        </div>
+        <?php endif; ?>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">À Propos</h4>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-white">Qui sommes-nous</a></li>
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                        <li><a href="#" class="hover:text-white">Carrières</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-white">Centre d'aide</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Légal</h4>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-white">Conditions d'utilisation</a></li>
+                        <li><a href="#" class="hover:text-white">Politique de confidentialité</a></li>
+                        <li><a href="#" class="hover:text-white">Cookies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Réseaux</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Reserv Online. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.search-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active', 'border-b-2', 'border-blue-600', 'text-blue-600'));
+                document.querySelectorAll('.search-form').forEach(f => f.classList.add('hidden'));
+                
+                this.classList.add('active', 'border-b-2', 'border-blue-600', 'text-blue-600');
+                document.getElementById(this.dataset.tab + 'Search').classList.remove('hidden');
+            });
+        });
+
+        // Add to cart
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!<?php echo json_encode($isLoggedIn); ?>) {
+                    window.location.href = 'index.php?action=login';
+                    return;
+                }
+                
+                fetch('api/cart.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'action=add&item_id=' + this.dataset.id + '&item_type=' + this.dataset.type + '&quantity=1&price=' + this.dataset.price
+                }).then(r => r.json()).then(d => {
+                    if (d.success) {
+                        alert('Produit ajouté au panier');
+                        window.location.reload();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
